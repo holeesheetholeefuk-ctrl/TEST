@@ -47,6 +47,7 @@
 #include <QtCore/QTextStream>
 #include <QtCore/QStringList>
 #include <QtNetwork/QHostInfo>
+#include <QtNetwork/QHostAddress>
 
 // KDE
 // #include <KConfigGroup>
@@ -1148,11 +1149,16 @@ QString SSHProcessInfo::format(const QString& input) const
     // the full address
     bool isIpAddress = false;
 
+#ifdef _WIN32
+    QHostAddress hostAddress;
+    isIpAddress = hostAddress.setAddress(_host);
+#else
     struct in_addr address;
     if (inet_aton(_host.toLocal8Bit().constData(), &address) != 0)
         isIpAddress = true;
     else
         isIpAddress = false;
+#endif
 
     // search for and replace known markers
     output.replace("%u", _user);
