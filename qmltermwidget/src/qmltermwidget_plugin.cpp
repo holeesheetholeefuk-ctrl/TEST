@@ -32,7 +32,12 @@ void QmltermwidgetPlugin::initializeEngine(QQmlEngine *engine, const char *uri)
             if (QDir(cs).exists()) break;
         }
 
-        setenv("KB_LAYOUT_DIR",kbl.toUtf8().constData(),1);
-        setenv("COLORSCHEMES_DIR",cs.toUtf8().constData(),1);
+        #ifdef Q_OS_WIN
+            _putenv_s("TERM", "xterm-256color");
+            _putenv_s("COLORTERM", "truecolor");
+        #else
+            setenv("TERM", "xterm-256color", 1);
+            setenv("COLORTERM", "truecolor", 1);
+        #endif
     }
 }
