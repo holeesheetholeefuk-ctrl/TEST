@@ -9,14 +9,6 @@ jobs:
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
-
-      - name: Apply Windows patches
-        shell: bash
-        run: |
-          git -C qmltermwidget apply --whitespace=nowarn ../patches/qmltermwidget-windows.patch
-          git apply --whitespace=nowarn patches/windows-default-shell.patch
 
       - uses: jurplel/install-qt-action@v4
         with:
