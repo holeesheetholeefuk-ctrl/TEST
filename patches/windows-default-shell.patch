@@ -1,0 +1,13 @@
+--- a/app/qml/PreprocessedTerminal.qml
++++ b/app/qml/PreprocessedTerminal.qml
+@@ -178,6 +178,10 @@
+             } else if (!defaultCmd && appSettings.isMacOS) {
+                 // OSX Requires the following default parameters for auto login.
+                 ksession.setArgs(["-i", "-l"]);
++            } else if (!defaultCmd && Qt.platform.os === "windows") {
++                // Windows has no $SHELL: default to PowerShell (runs through ConPTY).
++                ksession.setShellProgram("powershell.exe");
++                ksession.setArgs(["-NoLogo"]);
+             }
+ 
+             if (workdir)
